@@ -174,6 +174,7 @@ client = ServicetradeClient(
     base_url="https://api.servicetrade.com",  # Default
     api_prefix="/api",                         # Default
     user_agent="My App/1.0",                   # Custom user agent
+    app_key="your-app-key-guid",               # Optional; sent as X-ST-App-Key header on every API request
 
     # Authentication (pick one)
     client_id="your-client-id",

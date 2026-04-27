@@ -34,6 +34,7 @@ class ServicetradeClient:
         client_secret: Optional[str] = None,
         refresh_token: Optional[str] = None,
         token: Optional[BearerToken] = None,
+        app_key: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
         # Normalize URLs: strip trailing slash from base_url, ensure api_prefix has leading slash
@@ -53,6 +54,7 @@ class ServicetradeClient:
             client_secret=client_secret,
             refresh_token=refresh_token,
             token=token,
+            app_key=app_key,
         )
 
         # Validate credentials
@@ -81,6 +83,8 @@ class ServicetradeClient:
 
         # Custom headers
         self._custom_headers: dict[str, str] = {}
+        if app_key is not None:
+            self._custom_headers["X-ST-App-Key"] = app_key
 
     def _setup_credentials(self) -> None:
         """Set up credentials for authentication, prioritizing refresh token."""
