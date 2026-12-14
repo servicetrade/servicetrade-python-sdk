@@ -921,7 +921,7 @@ class TestAppKey:
         assert result == {"success": True}
 
     @responses.activate
-    def test_app_key_not_sent_on_auth_requests(self):
+    def test_app_key_sent_on_auth_requests(self):
         mock_auth()
 
         client = ServicetradeClient(
@@ -932,7 +932,7 @@ class TestAppKey:
         client.login()
 
         assert len(responses.calls) == 1
-        assert "X-ST-App-Key" not in responses.calls[0].request.headers
+        assert responses.calls[0].request.headers["X-ST-App-Key"] == "test-app-key-guid"
 
 
 class TestErrorHandling:

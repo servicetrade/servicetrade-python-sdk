@@ -82,9 +82,9 @@ class ServicetradeClient:
         self._auth_session = self._create_session()
 
         # Custom headers
-        self._custom_headers: dict[str, str] = {}
-        if app_key:
-            self._custom_headers["X-ST-App-Key"] = app_key
+        # Sent on every request, including OAuth2 token and revoke requests
+        self._app_key_headers: dict[str, str] = {"X-ST-App-Key": app_key} if app_key else {}
+        self._custom_headers: dict[str, str] = dict(self._app_key_headers)
 
     def _setup_credentials(self) -> None:
         """Set up credentials for authentication, prioritizing refresh token."""
@@ -206,6 +206,7 @@ class ServicetradeClient:
             headers = {
                 "User-Agent": self._options.user_agent,
                 "Content-Type": "application/x-www-form-urlencoded",
+                **self._app_key_headers,
             }
 
             response = self._auth_session.post(
@@ -263,6 +264,7 @@ class ServicetradeClient:
                 headers = {
                     "User-Agent": self._options.user_agent,
                     "Content-Type": "application/x-www-form-urlencoded",
+                    **self._app_key_headers,
                 }
                 self._auth_session.post(
                     url,
