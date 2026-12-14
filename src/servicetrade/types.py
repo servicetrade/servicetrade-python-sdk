@@ -56,6 +56,7 @@ class ServicetradeClientOptions:
     client_secret: Optional[str] = None
     refresh_token: Optional[str] = None
     token: Optional[BearerToken] = None
+    app_key: Optional[str] = None
     custom_headers: dict[str, str] = field(default_factory=dict)
 
     def has_client_credentials(self) -> bool:

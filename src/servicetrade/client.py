@@ -34,6 +34,7 @@ class ServicetradeClient:
         client_secret: Optional[str] = None,
         refresh_token: Optional[str] = None,
         token: Optional[BearerToken] = None,
+        app_key: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
         # Normalize URLs: strip trailing slash from base_url, ensure api_prefix has leading slash
@@ -53,6 +54,7 @@ class ServicetradeClient:
             client_secret=client_secret,
             refresh_token=refresh_token,
             token=token,
+            app_key=app_key,
         )
 
         # Validate credentials
@@ -80,7 +82,8 @@ class ServicetradeClient:
         self._auth_session = self._create_session()
 
         # Custom headers
-        self._custom_headers: dict[str, str] = {}
+        self._app_key_headers: dict[str, str] = {"X-ST-App-Key": app_key} if app_key else {}
+        self._custom_headers: dict[str, str] = dict(self._app_key_headers)
 
     def _setup_credentials(self) -> None:
         """Set up credentials for authentication, prioritizing refresh token."""
@@ -202,6 +205,7 @@ class ServicetradeClient:
             headers = {
                 "User-Agent": self._options.user_agent,
                 "Content-Type": "application/x-www-form-urlencoded",
+                **self._app_key_headers,
             }
 
             response = self._auth_session.post(
@@ -259,6 +263,7 @@ class ServicetradeClient:
                 headers = {
                     "User-Agent": self._options.user_agent,
                     "Content-Type": "application/x-www-form-urlencoded",
+                    **self._app_key_headers,
                 }
                 self._auth_session.post(
                     url,

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "servicetrade"
-version = "1.0.0"
+version = "1.1.0"
 description = "Python SDK for the ServiceTrade REST API"
 readme = "README.md"
 license = "MIT"

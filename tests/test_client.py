@@ -856,6 +856,71 @@ class TestCustomHeaders:
         client.login()
 
 
+class TestAppKey:
+    """Test the optional app_key constructor parameter."""
+
+    @responses.activate
+    def test_app_key_sends_header_on_api_requests(self):
+        mock_auth()
+
+        def request_callback(request):
+            assert request.headers.get("X-ST-App-Key") == "test-app-key-guid"
+            return (200, {}, json.dumps({"data": {"success": True}}))
+
+        responses.add_callback(
+            responses.GET,
+            f"{BASE_URL}{API_PREFIX}/test",
+            callback=request_callback,
+        )
+
+        client = ServicetradeClient(
+            client_id="id",
+            client_secret="secret",
+            app_key="test-app-key-guid",
+        )
+        result = client.get("/test")
+
+        assert result == {"success": True}
+
+    @responses.activate
+    def test_app_key_omitted_when_not_provided(self):
+        mock_auth()
+
+        def request_callback(request):
+            assert "X-ST-App-Key" not in request.headers
+            return (200, {}, json.dumps({"data": {"success": True}}))
+
+        responses.add_callback(
+            responses.GET,
+            f"{BASE_URL}{API_PREFIX}/test",
+            callback=request_callback,
+        )
+
+        client = ServicetradeClient(client_id="id", client_secret="secret")
+        result = client.get("/test")
+
+        assert result == {"success": True}
+
+    @responses.activate
+    def test_app_key_omitted_when_empty_string(self):
+        mock_auth()
+
+        def request_callback(request):
+            assert "X-ST-App-Key" not in request.headers
+            return (200, {}, json.dumps({"data": {"success": True}}))
+
+        responses.add_callback(
+            responses.GET,
+            f"{BASE_URL}{API_PREFIX}/test",
+            callback=request_callback,
+        )
+
+        client = ServicetradeClient(client_id="id", client_secret="secret", app_key="")
+        result = client.get("/test")
+
+        assert result == {"success": True}
+
+
 class TestErrorHandling:
     """Test error handling."""
 
