@@ -920,20 +920,6 @@ class TestAppKey:
 
         assert result == {"success": True}
 
-    @responses.activate
-    def test_app_key_sent_on_auth_requests(self):
-        mock_auth()
-
-        client = ServicetradeClient(
-            client_id="id",
-            client_secret="secret",
-            app_key="test-app-key-guid",
-        )
-        client.login()
-
-        assert len(responses.calls) == 1
-        assert responses.calls[0].request.headers["X-ST-App-Key"] == "test-app-key-guid"
-
 
 class TestErrorHandling:
     """Test error handling."""

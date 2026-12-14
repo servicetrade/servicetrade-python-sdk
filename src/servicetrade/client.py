@@ -82,7 +82,6 @@ class ServicetradeClient:
         self._auth_session = self._create_session()
 
         # Custom headers
-        # Sent on every request, including OAuth2 token and revoke requests
         self._app_key_headers: dict[str, str] = {"X-ST-App-Key": app_key} if app_key else {}
         self._custom_headers: dict[str, str] = dict(self._app_key_headers)
 
