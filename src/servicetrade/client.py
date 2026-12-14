@@ -83,7 +83,7 @@ class ServicetradeClient:
 
         # Custom headers
         self._custom_headers: dict[str, str] = {}
-        if app_key is not None:
+        if app_key:
             self._custom_headers["X-ST-App-Key"] = app_key
 
     def _setup_credentials(self) -> None:
